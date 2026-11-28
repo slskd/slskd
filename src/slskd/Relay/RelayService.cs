@@ -41,6 +41,7 @@ namespace slskd.Relay
     using System.IO;
     using System.Linq;
     using System.Net.Http;
+    using System.Security.Cryptography;
     using System.Threading;
     using System.Threading.Tasks;
     using Microsoft.AspNetCore.SignalR;
@@ -776,11 +777,11 @@ namespace slskd.Relay
                 return false;
             }
 
-            var key = Pbkdf2.GetKey(password: agentOptions.Secret, salt: agentName, length: 48);
+            var key = Pbkdf2.GetKey(password: agentOptions.Secret, salt: agentName, length: 32);
             var tokenBytes = System.Text.Encoding.UTF8.GetBytes((string)challengeToken);
-            var expectedCredential = Aes.Encrypt(tokenBytes, key).ToBase62();
+            var expectedCredential = HMACSHA256.HashData(key, tokenBytes).ToBase62();
 
-            if (!System.Security.Cryptography.CryptographicOperations.FixedTimeEquals(
+            if (!CryptographicOperations.FixedTimeEquals(
                 left: System.Text.Encoding.UTF8.GetBytes(expectedCredential),
                 right: System.Text.Encoding.UTF8.GetBytes(credential ?? string.Empty)))
             {
@@ -930,11 +931,11 @@ namespace slskd.Relay
                     return false;
                 }
 
-                var key = Pbkdf2.GetKey(password: agentOptions.Secret, salt: agentName, length: 48);
+                var key = Pbkdf2.GetKey(password: agentOptions.Secret, salt: agentName, length: 32);
                 var tokenBytes = System.Text.Encoding.UTF8.GetBytes(token);
-                var expectedCredential = Aes.Encrypt(tokenBytes, key).ToBase62();
+                var expectedCredential = HMACSHA256.HashData(key, tokenBytes).ToBase62();
 
-                if (!System.Security.Cryptography.CryptographicOperations.FixedTimeEquals(
+                if (!CryptographicOperations.FixedTimeEquals(
                     left: System.Text.Encoding.UTF8.GetBytes(expectedCredential),
                     right: System.Text.Encoding.UTF8.GetBytes(credential ?? string.Empty)))
                 {
