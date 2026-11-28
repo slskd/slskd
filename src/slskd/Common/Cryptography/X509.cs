@@ -52,13 +52,12 @@ namespace slskd.Cryptography
         {
             password ??= Guid.NewGuid().ToString();
 
-            using RSA rsa = RSA.Create(2048);
+            using ECDsa ecdsa = ECDsa.Create(ECCurve.NamedCurves.nistP256);
 
             var request = new CertificateRequest(
                 new X500DistinguishedName($"CN={subject}"),
-                rsa,
-                HashAlgorithmName.SHA256,
-                RSASignaturePadding.Pkcs1);
+                ecdsa,
+                HashAlgorithmName.SHA256);
 
             var certificate = request.CreateSelfSigned(
                 new DateTimeOffset(DateTime.UtcNow.AddDays(-1)),
