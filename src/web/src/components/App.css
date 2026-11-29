@@ -33,6 +33,7 @@
     --smui-button-text-color: var(--smui-site-body-text-color);
     --smui-button-border: 1px solid var(--slskd-tertiary-border-color);
     --smui-button-hover-background-color: var(--slskd-hover-background);
+    --smui-button-down-background-color: #282e33;
 
     /* element/input */
     --smui-input-background: var(--slskd-color-inset);
@@ -45,6 +46,9 @@
     /* collections/menu */
     --smui-menu-inverted-background: var(--slskd-secondary-background);
     --smui-menu-active-item-text-color: var(--smui-site-body-text-color);
+    --smui-menu-bar-background: var(--slskd-tertiary-background);
+    --smui-menu-hover-item-background: var(--slskd-subtle-background);
+    --smui-menu-active-item-background: var(--slskd-hover-background);
 
     /* element/segment */
     --smui-segment-background: var(--slskd-primary-background);
@@ -85,6 +89,14 @@
     --smui-modal-color: var(--smui-site-body-text-color);
     --smui-modal-border: 1px solid var(--slskd-tertiary-border-color);
 
+    /* collections/message */
+    --smui-message-warning-background-color: var(--smui-table-row-warning-background-color);
+    --smui-message-warning-border-color: var(--smui-table-row-warning-border-color);
+    --smui-message-warning-color: #e3b341;
+    --smui-message-negative-background-color: var(--smui-table-row-negative-background-color);
+    --smui-message-negative-border-color: var(--smui-table-row-negative-border-color);
+    --smui-message-negative-color: #ff7b72;
+
     /* views/item */
     --smui-item-meta-color: var(--slskd-color-subtle);
     --smui-item-description-color: var(--slskd-color);
@@ -94,6 +106,22 @@
     --smui-menu-item-color: var(--slskd-color);
     --smui-menu-hovered-item-background: var(--slskd-emphasis-background);
     --smui-menu-hovered-item-color: var(--slskd-color);
+
+    /* modules/popup */
+    --smui-popup-background: var(--slskd-overlay-background);
+    --smui-popup-color: var(--smui-site-body-text-color);
+    --smui-popup-border-color: var(--slskd-tertiary-border-color);
+
+    /* react-toastify */
+    --toastify-color-dark: var(--slskd-overlay-background);
+    --toastify-text-color-dark: var(--slskd-color);
+
+    /* modules/dimmer */
+    --smui-dimmer-inverted-background: rgba(13, 17, 22, 0.85);
+
+    /* elements/loader */
+    --smui-loader-text-color: var(--slskd-color);
+    --smui-loader-fill-color: var(--slskd-tertiary-border-color);
 
 }
 

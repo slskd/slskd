@@ -1,3 +1,6 @@
 /*******************************
     User Variable Overrides
 *******************************/
+
+@loaderTextColor: var(--smui-loader-text-color, @textColor);
+@loaderFillColor: var(--smui-loader-fill-color, rgba(0, 0, 0, 0.1));
