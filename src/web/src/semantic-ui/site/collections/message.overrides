@@ -1,3 +1,33 @@
 /*******************************
         Site Overrides
 *******************************/
+
+.ui.warning.message {
+  background-color: var(--smui-message-warning-background-color, @warningBackgroundColor);
+  color: var(--smui-message-warning-color, @warningTextColor);
+}
+.ui.warning.message,
+.ui.attached.warning.message {
+  box-shadow:
+    0px 0px 0px @borderWidth var(--smui-message-warning-border-color, @warningBorderColor) inset,
+    @shadowShadow
+  ;
+}
+.ui.warning.message .header {
+  color: var(--smui-message-warning-color, @warningHeaderColor);
+}
+
+.ui.negative.message {
+  background-color: var(--smui-message-negative-background-color, @negativeBackgroundColor);
+  color: var(--smui-message-negative-color, @negativeTextColor);
+}
+.ui.negative.message,
+.ui.attached.negative.message {
+  box-shadow:
+    0px 0px 0px @borderWidth var(--smui-message-negative-border-color, @negativeBorderColor) inset,
+    @shadowShadow
+  ;
+}
+.ui.negative.message .header {
+  color: var(--smui-message-negative-color, @negativeHeaderColor);
+}

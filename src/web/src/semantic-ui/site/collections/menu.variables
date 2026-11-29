@@ -2,7 +2,17 @@
     User Variable Overrides
 *******************************/
 
-@background: var(--smui-menu-background, #FFFFFF);
+@background: var(--smui-menu-bar-background, #FFFFFF);
+@border: @borderWidth solid var(--slskd-tertiary-border-color, @borderColor);
+@itemTextColor: var(--smui-menu-item-color, @textColor);
+@dividerBackground: var(--slskd-tertiary-border-color, @internalBorderColor);
+
+@hoverItemBackground: var(--smui-menu-hover-item-background, @subtleTransparentBlack);
+@hoverItemTextColor: var(--smui-menu-active-item-text-color, @selectedTextColor);
+@pressedItemBackground: var(--smui-menu-hover-item-background, @subtleTransparentBlack);
+@activeItemBackground: var(--smui-menu-active-item-background, @transparentBlack);
+@activeHoverItemBackground: var(--smui-menu-active-item-background, @transparentBlack);
+@activeHoverItemColor: var(--smui-menu-active-item-text-color, @selectedTextColor);
 
 @invertedBackground: var(--smui-menu-inverted-background, @black);
 

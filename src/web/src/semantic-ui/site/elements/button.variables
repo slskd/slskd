@@ -12,6 +12,9 @@
 
 @activeBackgroundColor: var(--smui-button-hover-background-color, #C0C1C2);
 @activeColor:var(--smui-button-text-color, @selectedTextColor);
+@focusColor: var(--smui-button-text-color, @hoveredTextColor);
+@downBackgroundColor: var(--smui-button-down-background-color, #BABBBC);
+@downColor: var(--smui-button-text-color, @pressedTextColor);
 
 /* Basic */
 @basicTextColor: @textColor;

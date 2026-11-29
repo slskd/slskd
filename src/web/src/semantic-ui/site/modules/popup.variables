@@ -1,3 +1,8 @@
 /*******************************
     User Variable Overrides
 *******************************/
+
+@background: var(--smui-popup-background, @white);
+@color: var(--smui-popup-color, @textColor);
+@border: @borderWidth solid var(--smui-popup-border-color, @borderColor);
+@arrowColor: var(--smui-popup-border-color, darken(@borderColor, 10));
