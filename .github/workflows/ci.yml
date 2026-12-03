@@ -59,7 +59,7 @@ jobs:
       - name: Check OpenAPI Spec
         run: |
           ./bin/openapi
-          if ! git diff --exit-code -- openapi.yml; then
+          if ! diff -u <(git show HEAD:openapi.yml | sed 's/[\]r//g') <(sed 's/[\]r//g' openapi.yml); then
             echo "::error file=openapi.yml::The API has changed and openapi.yml is out of date. If the change is intended, run ./bin/openapi and commit the updated openapi.yml."
             exit 1
           fi
