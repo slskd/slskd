@@ -28,8 +28,8 @@ output=$(realpath -m "$output")
 # remove any existing spec so a stale file isn't mistaken for a successful run
 rm -f "$output"
 
-echo $'\n\t🛠️  dotnet run --project src/slskd --configuration Release -- --swagger --generate-openapi '$output$'\n'
-dotnet run --project src/slskd --configuration Release -- --swagger --generate-openapi "$output"
+echo $'\n\t🛠️  dotnet run --project src/slskd --configuration Release -- --openapi --generate-openapi '$output$'\n'
+dotnet run --project src/slskd --configuration Release -- --openapi --generate-openapi "$output"
 
 # the app exits 0 even if it crashes, so check that the spec was actually written
 if [ ! -f "$output" ]; then

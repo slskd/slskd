@@ -1072,7 +1072,7 @@ namespace slskd
                     options.SubstituteApiVersionInUrl = true;
                 });
 
-            if (OptionsAtStartup.Feature.Swagger)
+            if (OptionsAtStartup.Feature.OpenApi)
             {
                 services.AddSwaggerGen(options =>
                 {
@@ -1093,7 +1093,7 @@ namespace slskd
                     }
                     else
                     {
-                        Log.Warning($"Unable to find XML documentation in {XmlDocumentationFile}, Swagger will not include metadata");
+                        Log.Warning($"Unable to find XML documentation in {XmlDocumentationFile}, OpenAPI spec will not include metadata");
                     }
                 });
 
@@ -1165,7 +1165,7 @@ namespace slskd
             app.UseHTMLRewrite("((\\.)?\\/favicon\\.ico)", $"{(urlBase == "/" ? string.Empty : urlBase)}/favicon.ico");
 
             // inject urlBase and port into any html files we serve as a window-scoped javascript variable
-            app.UseHTMLInjection($"<script>window.urlBase=\"{urlBase}\";window.port={OptionsAtStartup.Web.Port}</script>", excludedRoutes: new[] { "/api", "/swagger" });
+            app.UseHTMLInjection($"<script>window.urlBase=\"{urlBase}\";window.port={OptionsAtStartup.Web.Port}</script>", excludedRoutes: new[] { "/api", "/openapi" });
 
             Log.Information("Using base url {UrlBase}", urlBase);
 
@@ -1282,13 +1282,17 @@ namespace slskd
                 await next();
             });
 
-            if (OptionsAtStartup.Feature.Swagger)
+            if (OptionsAtStartup.Feature.OpenApi)
             {
-                app.UseSwagger();
-                app.UseSwaggerUI(options => app.Services.GetRequiredService<IApiVersionDescriptionProvider>().ApiVersionDescriptions.ToList()
-                    .ForEach(description => options.SwaggerEndpoint($"{(urlBase == "/" ? string.Empty : urlBase)}/swagger/{description.GroupName}/swagger.json", description.GroupName)));
+                app.UseSwagger(options => options.RouteTemplate = "openapi/{documentName}/openapi.json");
+                app.UseSwaggerUI(options =>
+                {
+                    options.RoutePrefix = "openapi";
+                    app.Services.GetRequiredService<IApiVersionDescriptionProvider>().ApiVersionDescriptions.ToList()
+                        .ForEach(description => options.SwaggerEndpoint($"{(urlBase == "/" ? string.Empty : urlBase)}/openapi/{description.GroupName}/openapi.json", description.GroupName));
+                });
 
-                Log.Information("Publishing Swagger documentation to {URL}", "/swagger");
+                Log.Information("Publishing OpenAPI documentation to {URL}", "/openapi");
             }
 
             /*

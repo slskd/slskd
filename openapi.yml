@@ -4376,9 +4376,9 @@ components:
     slskd.Options.FeatureOptions:
       type: object
       properties:
-        swagger:
+        openApi:
           type: boolean
-          description: Gets a value indicating whether swagger documentation and UI should be enabled.
+          description: Gets a value indicating whether OpenAPI documentation and UI should be enabled.
       additionalProperties: false
       description: Feature options.
     slskd.Options.FiltersOptions:

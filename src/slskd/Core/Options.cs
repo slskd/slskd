@@ -1335,13 +1335,13 @@ namespace slskd
         public class FeatureOptions
         {
             /// <summary>
-            ///     Gets a value indicating whether swagger documentation and UI should be enabled.
+            ///     Gets a value indicating whether OpenAPI documentation and UI should be enabled.
             /// </summary>
-            [Argument(default, "swagger")]
-            [EnvironmentVariable("SWAGGER")]
-            [Description("enable swagger documentation and UI")]
+            [Argument(default, "openapi")]
+            [EnvironmentVariable("OPENAPI")]
+            [Description("enable OpenAPI documentation and UI")]
             [RequiresRestart]
-            public bool Swagger { get; init; } = false;
+            public bool OpenApi { get; init; } = false;
         }
 
         /// <summary>
