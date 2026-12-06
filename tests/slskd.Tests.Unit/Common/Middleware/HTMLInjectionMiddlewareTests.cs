@@ -10,7 +10,7 @@ public class HTMLInjectionMiddlewareTests
 {
     private const string Html = "<html><body>hello</body></html>";
     private const string Injection = "<script>window.urlBase=\"/slskd\"</script>";
-    private static readonly string[] ExcludedRoutes = ["/api", "/swagger"];
+    private static readonly string[] ExcludedRoutes = ["/api", "/openapi"];
 
     [Theory]
     [InlineData("text/html")]
@@ -76,8 +76,8 @@ public class HTMLInjectionMiddlewareTests
     [Theory]
     [InlineData("/api")]
     [InlineData("/api/v0/application")]
-    [InlineData("/swagger")]
-    [InlineData("/swagger/index.html")]
+    [InlineData("/openapi")]
+    [InlineData("/openapi/index.html")]
     public async Task InvokeAsync_Does_Not_Inject_Excluded_Routes(string path)
     {
         var (context, body) = CreateContext(path: path, accept: "text/html");

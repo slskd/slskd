@@ -210,7 +210,7 @@
 #     username: slskd
 #     password: slskd
 # feature:
-#   swagger: false
+#   openapi: false
 # soulseek:
 #   address: vps.slsknet.org
 #   port: 2271
