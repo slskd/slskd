@@ -147,17 +147,17 @@ public class SecurityService
         return (record.Key, record.Value.Role.ToEnum<Role>());
     }
 
-    public JwtSecurityToken GenerateJwt(string username, Role role, int? ttl = null)
+    public JwtSecurityToken GenerateJwt(string name, Role role, int? ttl = null)
     {
         var issuedUtc = DateTime.UtcNow;
         var expiresUtc = DateTime.UtcNow.AddMilliseconds(ttl ?? OptionsAtStartup.Web.Authentication.Jwt.Ttl);
 
         var claims = new List<Claim>()
         {
-            new Claim(ClaimTypes.Name, username),
-            new Claim(ClaimTypes.NameIdentifier, Guid.NewGuid().ToString()),
+            new Claim(ClaimTypes.Name, name),
+            new Claim(ClaimTypes.NameIdentifier, name),
             new Claim(ClaimTypes.Role, role.ToString()),
-            new Claim("name", username),
+            new Claim("name", name),
             new Claim("iat", ((DateTimeOffset)issuedUtc).ToUnixTimeSeconds().ToString()),
         };
 
