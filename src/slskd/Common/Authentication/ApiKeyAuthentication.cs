@@ -95,8 +95,8 @@ namespace slskd.Authentication
             {
                 var key = Security.AuthenticateWithApiKey(headerKeyValue, Request.HttpContext.Connection.RemoteIpAddress);
 
-                var identity = new GenericIdentity(key.Name);
-                var principal = new GenericPrincipal(identity, new[] { key.Role.ToString() });
+                var identity = new GenericIdentity($"key:{key.Name}");
+                var principal = new GenericPrincipal(identity, [key.Role.ToString()]);
                 var ticket = new AuthenticationTicket(principal, new AuthenticationProperties(), ApiKeyAuthentication.AuthenticationScheme);
 
                 return AuthenticateResult.Success(ticket);

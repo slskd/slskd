@@ -39,6 +39,7 @@ namespace slskd.Relay
     using System.Diagnostics;
     using System.IO;
     using System.Net.Http;
+    using System.Security.Cryptography;
     using System.Threading;
     using System.Threading.Tasks;
     using Microsoft.AspNetCore.SignalR.Client;
@@ -247,10 +248,10 @@ namespace slskd.Relay
         {
             var options = OptionsMonitor.CurrentValue;
 
-            var key = Pbkdf2.GetKey(options.Relay.Controller.Secret, options.InstanceName, 48);
+            var key = Pbkdf2.GetKey(options.Relay.Controller.Secret, options.InstanceName, 32);
             var tokenBytes = System.Text.Encoding.UTF8.GetBytes(token);
 
-            return Aes.Encrypt(tokenBytes, key).ToBase62();
+            return HMACSHA256.HashData(key, tokenBytes).ToBase62();
         }
 
         private string ComputeCredential(Guid token) => ComputeCredential(token.ToString());

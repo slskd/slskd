@@ -8,8 +8,4 @@
 .ui.segments {
   overflow: hidden;
 }
-
-.ui.attached.segment {
-  border: var(--smui-segment-border, @borderWidth solid @borderColor);
-}
 }

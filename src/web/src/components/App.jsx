@@ -320,6 +320,12 @@ class App extends Component {
 
     const { controller, mode } = relay;
 
+    if (theme === 'dark') {
+      document.documentElement.classList.add(theme);
+    } else {
+      document.documentElement.classList.remove('dark');
+    }
+
     if (!initialized) {
       return (
         <Loader
@@ -359,12 +365,6 @@ class App extends Component {
     }
 
     const isAgent = mode === 'Agent';
-
-    if (theme === 'dark') {
-      document.documentElement.classList.add(theme);
-    } else {
-      document.documentElement.classList.remove('dark');
-    }
 
     return (
       <>
@@ -701,6 +701,7 @@ class App extends Component {
           pauseOnHover
           position="bottom-center"
           rtl={false}
+          theme={theme}
         />
       </>
     );
