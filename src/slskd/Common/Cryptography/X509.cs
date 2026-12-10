@@ -48,7 +48,7 @@ namespace slskd.Cryptography
         /// <param name="password">The optional password for the certificate.</param>
         /// <param name="x509KeyStorageFlags">The optional key storage flags for the certificate.</param>
         /// <returns>The generated certificate.</returns>
-        public static X509Certificate2 Generate(string subject, string password = null, X509KeyStorageFlags x509KeyStorageFlags = X509KeyStorageFlags.MachineKeySet)
+        public static X509Certificate2 Generate(string subject, string password = null, X509KeyStorageFlags x509KeyStorageFlags = X509KeyStorageFlags.UserKeySet)
         {
             password ??= Guid.NewGuid().ToString();
 
