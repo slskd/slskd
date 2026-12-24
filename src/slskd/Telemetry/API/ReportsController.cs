@@ -134,7 +134,7 @@ public class ReportsController : ControllerBase
     /// <param name="start">The start time of the window (default: 7 days ago).</param>
     /// <param name="end">The end time of the window (default: now).</param>
     /// <param name="buckets">The number of evenly sized buckets that the data will be divided into (default: 100).</param>
-    /// <param name="interval">The interval, in minutes (default: null).</param>
+    /// <param name="interval">The interval, in minutes. The time range must not exceed 1000 intervals (default: null).</param>
     /// <param name="direction">An optional direction (Upload, Download) by which to filter records.</param>
     /// <param name="username">An optional username by which to filter records.</param>
     /// <returns></returns>
@@ -199,6 +199,12 @@ public class ReportsController : ControllerBase
         if (start < Program.GenesisDateTime)
         {
             start = Transfers.Query(q => q.Select(t => (DateTime?)t.RequestedAt).Min()) ?? Program.GenesisDateTime;
+        }
+
+        // this must come after start is finalized above, so that we're checking the actual window
+        if (intervalTimeSpan.HasValue && (end.Value - start.Value) / intervalTimeSpan.Value > 1000)
+        {
+            return BadRequest("Interval is too small for the specified time range; the result must not exceed 1000 intervals");
         }
 
         TransferDirection? transferDirection = null;
