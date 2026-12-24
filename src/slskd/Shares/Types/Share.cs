@@ -81,7 +81,7 @@ namespace slskd.Shares
             }
 
             // test to see whether an alias has been specified
-            var matches = Regex.Matches(share, @"^\[(.*)\](.*)$");
+            var matches = Regex.Matches(share, @"^\[([^\]]*)\](.*)$");
 
             if (matches.Any())
             {
