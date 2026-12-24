@@ -1492,6 +1492,12 @@ namespace slskd
                 return [];
             }
 
+            if (string.IsNullOrEmpty(directory))
+            {
+                Log.Debug("Returned empty directory listing for user {Username}; requested directory name was empty", username);
+                return [new Soulseek.Directory(directory)];
+            }
+
             if (Users.IsBlacklisted(username, endpoint.Address))
             {
                 Log.Information("Returned empty directory listing for blacklisted user {Username} ({IP})", username, endpoint.Address);
