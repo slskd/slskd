@@ -1492,7 +1492,7 @@ namespace slskd
                 return [];
             }
 
-            if (string.IsNullOrEmpty(directory))
+            if (string.IsNullOrWhiteSpace(directory))
             {
                 Log.Debug("Returned empty directory listing for user {Username}; requested directory name was empty", username);
                 return [new Soulseek.Directory(directory)];
