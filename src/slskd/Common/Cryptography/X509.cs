@@ -57,7 +57,7 @@ namespace slskd.Cryptography
             var request = new CertificateRequest(
                 new X500DistinguishedName($"CN={subject}"),
                 ecdsa,
-                HashAlgorithmName.SHA512);
+                HashAlgorithmName.SHA384);
 
             var certificate = request.CreateSelfSigned(
                 new DateTimeOffset(DateTime.UtcNow.AddDays(-1)),
