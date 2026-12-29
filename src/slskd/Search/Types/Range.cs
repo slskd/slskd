@@ -1,4 +1,4 @@
-// <copyright file="Profile.cs" company="JP Dillingham">
+// <copyright file="Range.cs" company="JP Dillingham">
 //           ▄▄▄▄     ▄▄▄▄     ▄▄▄▄
 //     ▄▄▄▄▄▄█  █▄▄▄▄▄█  █▄▄▄▄▄█  █
 //     █__ --█  █__ --█    ◄█  -  █
@@ -30,27 +30,16 @@
 //   ╰───────────────────────────────────────────╶──── ─ ─── ─  ── ──┈  ┈
 // </copyright>
 
-namespace slskd.Search;
+namespace slskd;
 
-/// <summary>
-///     A set of criteria a file must satisfy. A search may specify several profiles; a file matches if it satisfies any of them.
-/// </summary>
-public record Profile
+public record Between
 {
-    public string[] Extensions { get; init; } = [];
-    public Range BitRate { get; init; }
-    public Range BitDepth { get; init; }
-    public Range SampleRate { get; init; }
+    public int? Minimum { get; init; }
+    public int? Maximum { get; init; }
+}
 
-    public record Between
-    {
-        public int? Min { get; init; }
-        public int? Max { get; init; }
-    }
-
-    public record Range
-    {
-        public int[] OneOf { get; set; }
-        public Between Between { get; set; }
-    }
+public record Range
+{
+    public int[] OneOf { get; set; }
+    public Between Between { get; set; }
 }

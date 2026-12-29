@@ -35,11 +35,31 @@ namespace slskd.Search;
 using System;
 using System.Collections.Generic;
 
-public record SearchRequest_V2
+public record SearchRequest_v2
 {
     public Guid Id { get; init; }
     public string Query { get; init; }
-    public List<string> Exclusions { get; init; }
+    public List<string> ExcludedTerms { get; init; }
     public List<TrackList> TrackLists { get; init; }
-    public List<Profile> Profiles { get; init; }
+    public List<QualityProfile> QualityProfiles { get; init; }
+
+    public record Options
+    {
+        public int? Timeout { get; init; }
+        public Limits Limits { get; init; }
+        public Filters Filters { get; init; }
+    }
+
+    public record Limits
+    {
+        public int? Responses { get; init; }
+        public int? Files { get; init; }
+    }
+
+    public record Filters
+    {
+        public int? MaximumQueueLength { get; init; }
+        public int? MinimumUploadSpeed { get; init; }
+        public int? MinimumFileCount { get; init; }
+    }
 }
