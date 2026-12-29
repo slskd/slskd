@@ -60,10 +60,10 @@ namespace slskd
             return BitConverter.ToString(sha1.ComputeHash(Encoding.UTF8.GetBytes(str))).Replace("-", string.Empty);
         }
 
-        public static string Sha256Hash(string str)
+        public static string Sha512Hash(string str)
         {
-            using var sha256 = SHA256.Create();
-            return BitConverter.ToString(sha256.ComputeHash(Encoding.UTF8.GetBytes(str))).Replace("-", string.Empty);
+            using var sha512 = SHA512.Create();
+            return BitConverter.ToString(sha512.ComputeHash(Encoding.UTF8.GetBytes(str))).Replace("-", string.Empty);
         }
 
         public static OperatingSystem OperatingSystem()
