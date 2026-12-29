@@ -53,7 +53,7 @@ namespace slskd.Cryptography
 
             using var rng = RandomNumberGenerator.Create();
             rng.GetBytes(salt);
-            return KeyDerivation.Pbkdf2(password, salt, KeyDerivationPrf.HMACSHA256, iterations, 32);
+            return KeyDerivation.Pbkdf2(password, salt, KeyDerivationPrf.HMACSHA512, iterations, 32);
         }
 
         /// <summary>
@@ -67,7 +67,7 @@ namespace slskd.Cryptography
         {
             int iterations = 1000;
 
-            return KeyDerivation.Pbkdf2(password, Encoding.UTF8.GetBytes(salt), KeyDerivationPrf.HMACSHA256, iterations, length);
+            return KeyDerivation.Pbkdf2(password, Encoding.UTF8.GetBytes(salt), KeyDerivationPrf.HMACSHA512, iterations, length);
         }
     }
 }
