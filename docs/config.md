@@ -909,11 +909,14 @@ By default, the application generates a new, self-signed X509 certificate at eac
 
 The application can produce a self-signed `.pfx` file and random password using the `--generate-cert` command.
 
+By default, the operating system determines which TLS versions are allowed; on most systems this is TLS 1.2 and TLS 1.3.  Connections can be restricted to TLS 1.3 by enabling the `force_tls13` option.  Clients that don't support TLS 1.3, including Relay agents running on macOS, will be unable to connect.  Don't enable this option if the application is running on macOS (outside of Docker) or a version of Windows prior to Windows 11 or Windows Server 2022; TLS 1.3 isn't supported for server connections on these systems, and HTTPS will not work.
+
 | Command-Line                | Environment Variable            | Description                                                    |
 | --------------------------- | ------------------------------- | -------------------------------------------------------------- |
 | `-L\|--https-port`          | `SLSKD_HTTPS_PORT`              | The HTTPS listen port                                          |
 | `--https-ip-address`        | `SLSKD_HTTPS_IP_ADDRESS`        | The IP address on which to listen for HTTPS requests           |
 | `-f\|--force-https`         | `SLSKD_HTTPS_FORCE`             | Determines whether HTTP requests are to be redirected to HTTPS |
+| `--https-force-tls13`       | `SLSKD_HTTPS_FORCE_TLS13`       | Determines whether HTTPS connections are restricted to TLS 1.3 |
 | `--https-cert-pfx`          | `SLSKD_HTTPS_CERT_PFX`          | The path to the X509 certificate .pfx file                     |
 | `--https-cert-password`     | `SLSKD_HTTPS_CERT_PASSWORD`     | The password for the X509 certificate                          |
 | `--no-https`                | `SLSKD_NO_HTTPS`                | Determines whether HTTPS is to be disabled                     |
@@ -929,6 +932,8 @@ web:
     certificate:
       pfx: ~
       password: ~
+    tls:
+      force_tls13: false
 ```
 
 ## Authentication

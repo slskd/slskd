@@ -5486,6 +5486,8 @@ components:
         force:
           type: boolean
           description: Gets a value indicating whether HTTP requests should be redirected to HTTPS.
+        tls:
+          $ref: '#/components/schemas/slskd.Options.WebOptions.TlsOptions'
         certificate:
           $ref: '#/components/schemas/slskd.Options.WebOptions.HttpsOptions.CertificateOptions'
       additionalProperties: false
@@ -5503,6 +5505,14 @@ components:
           nullable: true
       additionalProperties: false
       description: Certificate options.
+    slskd.Options.WebOptions.TlsOptions:
+      type: object
+      properties:
+        forceTls13:
+          type: boolean
+          description: Gets a value indicating whether HTTPS connections should be restricted to TLS 1.3.
+      additionalProperties: false
+      description: TLS Options.
     slskd.Options.WebOptions.WebAuthenticationOptions:
       type: object
       properties:

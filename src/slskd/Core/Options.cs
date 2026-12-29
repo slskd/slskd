@@ -2368,6 +2368,12 @@ namespace slskd
                 public bool Force { get; init; } = false;
 
                 /// <summary>
+                ///     Gets TLS options.
+                /// </summary>
+                [Validate]
+                public TlsOptions Tls { get; init; } = new TlsOptions();
+
+                /// <summary>
                 ///     Gets certificate options.
                 /// </summary>
                 [Validate]
@@ -2400,6 +2406,21 @@ namespace slskd
                     [Secret]
                     public string Password { get; init; }
                 }
+            }
+
+            /// <summary>
+            ///     TLS Options.
+            /// </summary>
+            public class TlsOptions
+            {
+                /// <summary>
+                ///     Gets a value indicating whether HTTPS connections should be restricted to TLS 1.3.
+                /// </summary>
+                [Argument(default, "https-force-tls13")]
+                [EnvironmentVariable("HTTPS_FORCE_TLS13")]
+                [Description("allow only TLS 1.3 for HTTPS")]
+                [RequiresRestart]
+                public bool ForceTls13 { get; init; } = false;
             }
 
             /// <summary>

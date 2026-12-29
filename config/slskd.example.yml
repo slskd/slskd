@@ -156,6 +156,8 @@
 #     certificate:
 #       pfx: ~
 #       password: ~
+#     tls:
+#       force_tls13: false
 #   url_base: /
 #   content_path: wwwroot
 #   logging: false
