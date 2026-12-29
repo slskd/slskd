@@ -392,7 +392,7 @@ namespace slskd
             {
                 Mutex = new Mutex(
                     initiallyOwned: true,
-                    name: Compute.Sha256Hash(AppName),
+                    name: Compute.Sha512Hash(AppName),
                     options: new NamedWaitHandleOptions { CurrentUserOnly = false, CurrentSessionOnly = true },
                     out bool created);
 
