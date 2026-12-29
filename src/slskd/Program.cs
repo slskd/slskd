@@ -905,7 +905,9 @@ namespace slskd
             services.AddDataProtection();
             services.Configure<KeyManagementOptions>(options => options.XmlRepository = new DataProtectionKeyRepository());
 
-            var jwtSigningKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(OptionsAtStartup.Web.Authentication.Jwt.Key));
+            // SecurityService uses HMAC-SHA512, which requires a key of at least 512 bits. hashing key key bumps the
+            // byte count up to meet this requirement
+            var jwtSigningKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(Compute.Sha512Hash(OptionsAtStartup.Web.Authentication.Jwt.Key)));
 
             services.AddSingleton(jwtSigningKey);
             services.AddSingleton<SecurityService>();

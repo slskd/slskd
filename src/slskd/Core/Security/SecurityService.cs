@@ -161,7 +161,7 @@ public class SecurityService
             new Claim("iat", ((DateTimeOffset)issuedUtc).ToUnixTimeSeconds().ToString()),
         };
 
-        var credentials = new SigningCredentials(JwtSigningKey, SecurityAlgorithms.HmacSha256);
+        var credentials = new SigningCredentials(JwtSigningKey, SecurityAlgorithms.HmacSha512);
 
         var token = new JwtSecurityToken(
             issuer: Program.AppName,
