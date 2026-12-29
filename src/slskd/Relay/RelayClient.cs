@@ -251,7 +251,7 @@ namespace slskd.Relay
             var key = Pbkdf2.GetKey(options.Relay.Controller.Secret, options.InstanceName, 32);
             var tokenBytes = System.Text.Encoding.UTF8.GetBytes(token);
 
-            return HMACSHA256.HashData(key, tokenBytes).ToBase62();
+            return HMACSHA512.HashData(key, tokenBytes).ToBase62();
         }
 
         private string ComputeCredential(Guid token) => ComputeCredential(token.ToString());
@@ -269,7 +269,7 @@ namespace slskd.Relay
 
             try
             {
-                var optionsHash = Compute.Sha1Hash(options.Relay.Controller.ToJson());
+                var optionsHash = Compute.Sha512Hash(options.Relay.Controller.ToJson());
 
                 if (optionsHash == LastOptionsHash)
                 {
