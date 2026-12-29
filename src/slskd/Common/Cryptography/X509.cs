@@ -52,7 +52,7 @@ namespace slskd.Cryptography
         {
             password ??= Guid.NewGuid().ToString();
 
-            using ECDsa ecdsa = ECDsa.Create(ECCurve.NamedCurves.nistP256);
+            using ECDsa ecdsa = ECDsa.Create(ECCurve.NamedCurves.nistP384);
 
             var request = new CertificateRequest(
                 new X500DistinguishedName($"CN={subject}"),
