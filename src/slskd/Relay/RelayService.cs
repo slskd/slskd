@@ -121,7 +121,7 @@ namespace slskd.Relay
         /// <param name="filename">The file for which to retrieve information.</param>
         /// <param name="timeout">An optional timeout value.</param>
         /// <returns>A value indicating whether the file exists, and the length in bytes.</returns>
-        Task<(bool Exists, long Length)> GetFileInfoAsync(string agentName, string filename, int timeout = 3000);
+        Task<(bool Exists, long Length)> GetFileInfoAsync(string agentName, string filename, int timeout = 10000);
 
         /// <summary>
         ///     Retrieves a stream of the specified <paramref name="filename"/> from the specified <paramref name="agentName"/>.
@@ -166,7 +166,7 @@ namespace slskd.Relay
         /// <param name="timeout">An optional timeout value.</param>
         /// <param name="cancellationToken">An optional token to monitor for cancellation requests.</param>
         /// <returns>The operation context, including a stream containing the requested file.</returns>
-        Task<Stream> GetFileStreamAsync(string agentName, string filename, long startOffset, Guid id, int timeout = 3000, CancellationToken cancellationToken = default);
+        Task<Stream> GetFileStreamAsync(string agentName, string filename, long startOffset, Guid id, int timeout = 10000, CancellationToken cancellationToken = default);
 
         /// <summary>
         ///     Handles the client response for a <see cref="GetFileInfoAsync"/> request.
@@ -428,7 +428,7 @@ namespace slskd.Relay
         /// <param name="filename">The file for which to retrieve information.</param>
         /// <param name="timeout">An optional timeout value.</param>
         /// <returns>A value indicating whether the file exists, and the length in bytes.</returns>
-        public async Task<(bool Exists, long Length)> GetFileInfoAsync(string agentName, string filename, int timeout = 3000)
+        public async Task<(bool Exists, long Length)> GetFileInfoAsync(string agentName, string filename, int timeout = 10000)
         {
             if (!RegisteredAgentDictionary.TryGetValue(agentName, out var record))
             {
@@ -500,7 +500,7 @@ namespace slskd.Relay
         /// <param name="timeout">An optional timeout value.</param>
         /// <param name="cancellationToken">An optional token to monitor for cancellation requests.</param>
         /// <returns>The operation context, including a stream containing the requested file.</returns>
-        public async Task<Stream> GetFileStreamAsync(string agentName, string filename, long startOffset, Guid id, int timeout = 3000, CancellationToken cancellationToken = default)
+        public async Task<Stream> GetFileStreamAsync(string agentName, string filename, long startOffset, Guid id, int timeout = 10000, CancellationToken cancellationToken = default)
         {
             if (!RegisteredAgentDictionary.TryGetValue(agentName, out var record))
             {
@@ -509,8 +509,9 @@ namespace slskd.Relay
 
             // cache the id to prevent replay attacks; the agent should respond within the timeout. this is somewhat redundant due
             // to the wait using only the id, however caching the agent name along with the other elements of the request allows
-            // us to ensure that tokens are used only by the agent they were intended for.
-            MemoryCache.Set(GetFileTokenCacheKey(filename, id), agentName, TimeSpan.FromMilliseconds(timeout));
+            // us to ensure that tokens are used only by the agent they were intended for. keep the token for longer than the timeout
+            // so that an agent that responds too late is told that the request has expired, instead of failing authentication
+            MemoryCache.Set(GetFileTokenCacheKey(filename, id), agentName, TimeSpan.FromMilliseconds(timeout) * 2);
             Log.Debug("Cached file upload token {Token} for agent {Agent}", id, agentName);
 
             // create a wait for the agent response. this wait will be completed in the response handler, ultimately called from

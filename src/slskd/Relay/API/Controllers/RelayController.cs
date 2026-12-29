@@ -280,6 +280,11 @@ namespace slskd.Relay
                 Log.Information("File upload of {Filename} ({Token}) from agent {Agent} complete", filename, token, agentName);
                 return Ok();
             }
+            catch (NotFoundException)
+            {
+                // the agent responded after the request timed out, and nothing is waiting for the file anymore
+                return NotFound();
+            }
             finally
             {
                 stream?.TryDispose();
