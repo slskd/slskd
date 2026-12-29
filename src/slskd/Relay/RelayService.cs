@@ -509,8 +509,9 @@ namespace slskd.Relay
 
             // cache the id to prevent replay attacks; the agent should respond within the timeout. this is somewhat redundant due
             // to the wait using only the id, however caching the agent name along with the other elements of the request allows
-            // us to ensure that tokens are used only by the agent they were intended for.
-            MemoryCache.Set(GetFileTokenCacheKey(filename, id), agentName, TimeSpan.FromMilliseconds(timeout));
+            // us to ensure that tokens are used only by the agent they were intended for. keep the token for longer than the timeout
+            // so that an agent that responds too late is told that the request has expired, instead of failing authentication
+            MemoryCache.Set(GetFileTokenCacheKey(filename, id), agentName, TimeSpan.FromMilliseconds(timeout) * 2);
             Log.Debug("Cached file upload token {Token} for agent {Agent}", id, agentName);
 
             // create a wait for the agent response. this wait will be completed in the response handler, ultimately called from
