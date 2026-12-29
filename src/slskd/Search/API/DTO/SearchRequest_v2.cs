@@ -37,6 +37,18 @@ using System.Collections.Generic;
 
 public record SearchRequest_v2
 {
+    public enum TrackCountMode
+    {
+        Exact,
+        AtLeast,
+    }
+
+    public enum MissingLengthMode
+    {
+        Pass,
+        Fail,
+    }
+
     public Guid Id { get; init; }
     public string Query { get; init; }
     public List<string> ExcludedTerms { get; init; }
@@ -48,6 +60,17 @@ public record SearchRequest_v2
         public int? Timeout { get; init; }
         public Limits Limits { get; init; }
         public Filters Filters { get; init; }
+        public Match Match { get; init; }
+    }
+
+    public record Match
+    {
+        public int? LengthTolerance { get; init; }
+        public double? MinimumTitleSimilarity { get; init; }
+        public TrackCountMode? TrackCount { get; init; }
+        public int? MaximumMissingTracks { get; init; }
+        public MissingLengthMode? MissingLength { get; init; }
+        public double? MinimumConfidence { get; init; }
     }
 
     public record Limits
