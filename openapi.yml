@@ -1344,7 +1344,7 @@ paths:
             format: int32
         - name: interval
           in: query
-          description: 'The interval, in minutes (default: null).'
+          description: 'The interval, in minutes. The time range must not exceed 1000 intervals (default: null).'
           schema:
             type: integer
             format: int32

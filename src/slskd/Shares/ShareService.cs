@@ -280,8 +280,11 @@ namespace slskd.Shares
         /// </summary>
         /// <param name="directory">The directory for which the contents are to be listed.</param>
         /// <returns>The contents of the directory.</returns>
+        /// <exception cref="ArgumentException">Thrown if the specified directory is null, empty, or consists of only whitespace.</exception>
         public Task<Directory> ListDirectoryAsync(string directory)
         {
+            ArgumentException.ThrowIfNullOrWhiteSpace(directory);
+
             var files = AllRepositories.SelectMany(r => r.ListFiles(directory, includeFullPath: false));
 
             return Task.FromResult(new Directory(directory, files));

@@ -159,8 +159,9 @@ public class ReportsService
     ///     and <paramref name="buckets"/> are specified, if neither is specified.
     /// </exception>
     /// <exception cref="ArgumentOutOfRangeException">
-    ///     Thrown if <paramref name="end"/> is not later than <paramref name="start"/>, or if <paramref name="buckets"/>
-    ///     is outside of the allowed range.
+    ///     Thrown if <paramref name="end"/> is not later than <paramref name="start"/>, if <paramref name="buckets"/>
+    ///     is outside of the allowed range, or if <paramref name="interval"/> is not greater than zero or would divide
+    ///     the window into more than 1000 intervals.
     /// </exception>
     public Dictionary<DateTime, Dictionary<TransferDirection, Dictionary<TransferStates, TransferSummary>>> GetTransferHistogram(
         DateTime start,
@@ -198,6 +199,11 @@ public class ReportsService
         if (interval.HasValue && interval.Value <= TimeSpan.Zero)
         {
             throw new ArgumentOutOfRangeException(nameof(interval), interval, "Interval must be greater than zero");
+        }
+
+        if (interval.HasValue && (end - start) / interval.Value > 1000)
+        {
+            throw new ArgumentOutOfRangeException(nameof(interval), interval, "The time range must not exceed 1000 intervals");
         }
 
         // if interval was provided, just use that. otherwise, compute the interval from the seconds between start and end

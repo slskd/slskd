@@ -111,6 +111,24 @@ public class GetTransferHistogramTests
     }
 
     [Fact]
+    public void Throws_ArgumentOutOfRangeException_When_Interval_Yields_More_Than_1000_Intervals()
+    {
+        var (_, sut) = GetFixture();
+        var ex = Record.Exception(() =>
+            sut.GetTransferHistogram(Start, Start.AddMinutes(1001), interval: TimeSpan.FromMinutes(1)));
+        Assert.IsType<ArgumentOutOfRangeException>(ex);
+    }
+
+    [Fact]
+    public void Does_Not_Throw_When_Interval_Yields_Exactly_1000_Intervals()
+    {
+        var (_, sut) = GetFixture();
+        var ex = Record.Exception(() =>
+            sut.GetTransferHistogram(Start, Start.AddMinutes(1000), interval: TimeSpan.FromMinutes(1)));
+        Assert.Null(ex);
+    }
+
+    [Fact]
     public void Does_Not_Throw_When_Buckets_Is_1()
     {
         var (_, sut) = GetFixture();
