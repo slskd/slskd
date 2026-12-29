@@ -779,7 +779,7 @@ namespace slskd.Relay
 
             var key = Pbkdf2.GetKey(password: agentOptions.Secret, salt: agentName, length: 32);
             var tokenBytes = System.Text.Encoding.UTF8.GetBytes((string)challengeToken);
-            var expectedCredential = HMACSHA256.HashData(key, tokenBytes).ToBase62();
+            var expectedCredential = HMACSHA512.HashData(key, tokenBytes).ToBase62();
 
             if (!CryptographicOperations.FixedTimeEquals(
                 left: System.Text.Encoding.UTF8.GetBytes(expectedCredential),
@@ -836,8 +836,8 @@ namespace slskd.Relay
 
             try
             {
-                var optionsHash = Compute.Sha1Hash(options.Relay.ToJson());
-                var controllerOptionsHash = Compute.Sha1Hash(options.Relay.Controller.ToJson());
+                var optionsHash = Compute.Sha512Hash(options.Relay.ToJson());
+                var controllerOptionsHash = Compute.Sha512Hash(options.Relay.Controller.ToJson());
 
                 if (optionsHash == LastOptionsHash || controllerOptionsHash == LastControllerOptionsHash)
                 {
@@ -933,7 +933,7 @@ namespace slskd.Relay
 
                 var key = Pbkdf2.GetKey(password: agentOptions.Secret, salt: agentName, length: 32);
                 var tokenBytes = System.Text.Encoding.UTF8.GetBytes(token);
-                var expectedCredential = HMACSHA256.HashData(key, tokenBytes).ToBase62();
+                var expectedCredential = HMACSHA512.HashData(key, tokenBytes).ToBase62();
 
                 if (!CryptographicOperations.FixedTimeEquals(
                     left: System.Text.Encoding.UTF8.GetBytes(expectedCredential),
