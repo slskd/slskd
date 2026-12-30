@@ -43,6 +43,7 @@ namespace slskd
     using System.Net;
     using System.Net.Http;
     using System.Reflection;
+    using System.Security.Authentication;
     using System.Security.Cryptography.X509Certificates;
     using System.Text;
     using System.Text.Json.Serialization;
@@ -57,6 +58,7 @@ namespace slskd
     using Microsoft.AspNetCore.Hosting;
     using Microsoft.AspNetCore.Http;
     using Microsoft.AspNetCore.Server.Kestrel.Core;
+    using Microsoft.AspNetCore.Server.Kestrel.Https;
     using Microsoft.Data.Sqlite;
     using Microsoft.EntityFrameworkCore;
     using Microsoft.Extensions.Configuration;
@@ -597,15 +599,25 @@ namespace slskd
                             {
                                 var cert = OptionsAtStartup.Web.Https.Certificate;
 
+                                static void ConfigureTls(HttpsConnectionAdapterOptions httpsOptions)
+                                {
+                                    httpsOptions.SslProtocols = SslProtocols.None; // let the OS choose
+
+                                    if (OptionsAtStartup.Web.Https.Tls.ForceTls13)
+                                    {
+                                        httpsOptions.SslProtocols = SslProtocols.Tls13;
+                                    }
+                                }
+
                                 if (!string.IsNullOrEmpty(cert.Pfx))
                                 {
                                     Log.Information($"Using certificate from {cert.Pfx}");
-                                    listenOptions.UseHttps(cert.Pfx, cert.Password);
+                                    listenOptions.UseHttps(cert.Pfx, cert.Password, ConfigureTls);
                                 }
                                 else
                                 {
                                     Log.Information($"Using randomly generated self-signed certificate");
-                                    listenOptions.UseHttps(X509.Generate(subject: AppName));
+                                    listenOptions.UseHttps(X509.Generate(subject: AppName), ConfigureTls);
                                 }
                             });
                         }
